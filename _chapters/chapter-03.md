@@ -39,7 +39,7 @@ Meanwhile, `www.sok.lv/live/` opens the books in public: eleven DuckDB files syn
 Act III shifts back to the technical deep dive in Chapter 4, unpacking why C. K. Ogden's strict 850-word spiral mathematically defeats generic AI text drift from Chapter 1 onward.
 
 ## Sources & Verified Anchors
-- [HustleGPT 2.0 Full 24-Chapter Book Spine](https://story.sok.lv/spine/)
+- [Minimal Budget, Ten Sites — Full 24-Chapter Book Spine](https://story.sok.lv/spine/)
 - [Live Network Telemetry & 10-Domain Dashboard](https://www.sok.lv/live/)
 - [LV Story — Latvian A1->B2 Living Course](https://lv.sok.lv/)
 - [Vita — NIH ODS & EFSA Micronutrient Digests](https://vita.sok.lv/)
