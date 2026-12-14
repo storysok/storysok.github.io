@@ -1,0 +1,24 @@
+# story.sok.lv — HustleGPT 2.0: Google-Only Edition (FSABC Chronicle & KDP Spine)
+
+> Serialized Profi-ELI5 techno-autobiography chronicling KraSer Lab's 10-domain FSABC network on $0 infra, structured for a 24-chapter non-exclusive Amazon KDP book. Updated 2026-12-14.
+
+## Latest Chapter (Ch 3 · Act 3)
+- [Midpoint 2026-12-13: Ten Live Domains, Zero Infra Cost & Four Google Models](https://story.sok.lv/chapters/chapter-03/)
+- Milestone: MIDPOINT-2026-12-13
+
+## Key Pages
+- [Chronicle Home](https://story.sok.lv/)
+- [24-Chapter KDP Spine](https://story.sok.lv/spine/)
+- [Chapter Archive (3 live)](https://story.sok.lv/archive/)
+- [RSS](https://story.sok.lv/rss.xml) | [Sitemap](https://story.sok.lv/sitemap.xml)
+
+## Network Domains (10)
+- https://www.sok.lv/ (Hub & /live/ Telemetry)
+- https://be850.sok.lv/ (Book850)
+- https://eli5.sok.lv/ (ELI5)
+- https://neural.sok.lv/ (Neural AI)
+- https://arcana.sok.lv/ (Arcana)
+- https://lv.sok.lv/ (LV Story)
+- https://skychapter.sok.lv/ (Sky Chapter)
+- https://vita.sok.lv/ (Vita)
+- https://papersky.sok.lv/ (Paper Sky)
