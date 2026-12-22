@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode v2: denied by default -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJ0Y7GCCC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TJ0Y7GCCC3');
+</script>
+<title>Ch 11: Sixteen Timers Without Collisions or Secrets in .git/config | story.sok.lv</title>
+<meta name="description" content="Eliminating cron drift and Git credential leaks by pairing systemd timer concurrency locks with runtime environment injection.">
+<link rel="canonical" href="https://story.sok.lv/chapters/chapter-11/">
+<link rel="alternate" type="application/rss+xml" title="Minimal Budget, Ten Sites: The FSABC Chronicle (story.sok.lv)" href="https://story.sok.lv/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ch 11: Sixteen Timers Without Collisions or Secrets in .git/config | story.sok.lv">
+<meta property="og:description" content="Eliminating cron drift and Git credential leaks by pairing systemd timer concurrency locks with runtime environment injection.">
+<meta property="og:url" content="https://story.sok.lv/chapters/chapter-11/">
+<meta property="og:site_name" content="story.sok.lv">
+<meta property="og:image" content="https://story.sok.lv/assets/story-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0E14">
+<style>:root{--bg-base:#0B0E14;--bg-surface:#111827;--bg-elevated:#1F2937;--text-main:#F8FAFC;--text-muted:#94A3B8;--border:#273549;--accent:#F59E0B;--accent-2:#38BDF8;--badge-bg:rgba(245,158,11,.14);--bg:var(--bg-base);--fg:var(--text-main);--mut:var(--text-muted);--card:var(--bg-surface);--bdr:var(--border);--acc:var(--accent)}*{box-sizing:border-box}body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg-base);background-image:radial-gradient(840px 300px at 14% -80px,rgba(245,158,11,.11),transparent 72%),radial-gradient(640px 240px at 90% -60px,rgba(56,189,248,.10),transparent 72%);color:var(--text-main)}main{max-width:50rem;margin:0 auto;padding:2.4rem 1.25rem}h1{font-size:clamp(1.75rem,4.5vw,2.25rem);line-height:1.2;margin:.35rem 0 .6rem}.sub{color:var(--text-muted);font-size:1.02rem;margin:0 0 1.4rem}.badge{display:inline-block;background:var(--badge-bg);color:#FCD34D;border:1px solid rgba(245,158,11,.36);border-radius:999px;padding:.18rem .65rem;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.badge.planned{background:rgba(56,189,248,.12);color:#7DD3FC;border-color:rgba(56,189,248,.30)}.nav{display:flex;flex-wrap:wrap;gap:.35rem .85rem;font-size:.9rem;margin:0 0 1.65rem;color:var(--text-muted);padding:.6rem .9rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px}.nav a{color:var(--accent);text-decoration:none;font-weight:500}.nav a:hover{color:var(--accent-2)}.tldr{background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(56,189,248,.08));border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:.95rem 1.15rem;margin:0 0 1.35rem;font-size:.97rem}.tldr strong{color:var(--accent);margin-right:.35rem}.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.45rem;margin:0 0 1.35rem}.card h2,.card h3{margin:.1rem 0 .65rem;color:var(--text-main)}.card p{margin:.58rem 0}.card ul,.card ol{margin:.45rem 0;padding-left:1.25rem}.card li{margin:.38rem 0}.wiw{border-left:3px solid var(--accent-2)}a{color:var(--accent);text-decoration:underline dotted;text-underline-offset:4px}a:hover{color:var(--accent-2)}details.profi summary{cursor:pointer;font-size:1.1rem;font-weight:700;list-style:none;color:var(--accent)}details.profi summary::-webkit-details-marker{display:none}details.profi summary::after{content:' ▾';color:var(--accent-2);font-size:.95rem}details.profi .profi-body{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--border)}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin:.9rem 0 1.1rem}.kpi{background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:.8rem .95rem}.kpi-val{font-size:1.35rem;font-weight:800;color:var(--accent);line-height:1.15}.kpi-lbl{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem}.pbar{height:10px;border-radius:999px;background:var(--bg-elevated);border:1px solid var(--border);overflow:hidden;margin:.6rem 0}.pfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}.btn{display:inline-block;background:var(--accent);color:#0B0E14;border:0;border-radius:999px;padding:.52rem 1.15rem;text-decoration:none;font-weight:700;font-size:.9rem;margin:.25rem .4rem 0 0}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.boundary-note{margin-top:.8rem;padding:.7rem .9rem;background:var(--bg-elevated);border:1px solid var(--border);border-left:3px solid var(--accent-2);border-radius:8px;font-size:.87rem;color:var(--text-muted)}.mast{margin:0 0 1.35rem}.mast-meta{color:var(--text-muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.2em;margin:0 0 .5rem}.note{color:var(--text-muted);font-size:.9rem;margin:.65rem 0 0}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.48rem;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--text-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}.ad-slot{margin:1.5rem 0}#ck{position:fixed;left:10px;bottom:10px;z-index:9;background:var(--bg-elevated);border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:13px;line-height:1.45;max-width:min(92vw,470px);box-shadow:0 4px 16px rgba(0,0,0,.35)}#ck button{border:0;border-radius:999px;padding:.25rem .65rem;font:600 12px/1.3 inherit;background:var(--accent);color:#0B0E14;cursor:pointer;margin-left:.3rem}#ck #ck-no{background:transparent;color:var(--accent);border:1px solid var(--border)}footer{color:var(--text-muted);font-size:.85rem;margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--border)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "Minimal Budget, Ten Sites: The FSABC Chronicle", "url": "https://story.sok.lv/", "publisher": {"@type": "Organization", "name": "KraSer Lab (Jūrmala, Latvia)"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Sixteen Timers Without Collisions or Secrets in .git/config", "description": "Eliminating cron drift and Git credential leaks by pairing systemd timer concurrency locks with runtime environment injection.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "image": "https://story.sok.lv/assets/story-og.png", "author": {"@type": "Person", "name": "KraSer Lab"}, "publisher": {"@type": "Organization", "name": "KraSer Lab (Jūrmala, Latvia)"}, "isPartOf": {"@type": "Book", "name": "Minimal Budget, Ten Sites: The FSABC Chronicle", "url": "https://story.sok.lv/spine/"}, "mainEntityOfPage": "https://story.sok.lv/chapters/chapter-11/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "story.sok.lv", "item": "https://story.sok.lv/"}, {"@type": "ListItem", "position": 2, "name": "Book Spine", "item": "https://story.sok.lv/spine/"}, {"@type": "ListItem", "position": 3, "name": "Chapter 11", "item": "https://story.sok.lv/chapters/chapter-11/"}]}
+</script>
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Site"><a href="https://story.sok.lv/">home</a> &middot; <a href="https://story.sok.lv/spine/">book spine</a> &middot; <a href="https://story.sok.lv/archive/">archive</a> &middot; <a href="https://www.sok.lv/">www.sok.lv</a> &middot; <a href="https://www.sok.lv/live/">live</a> &middot; <a href="https://be850.sok.lv/">be850</a> &middot; <a href="https://eli5.sok.lv/">eli5</a> &middot; <a href="https://neural.sok.lv/">neural</a> &middot; <a href="https://lv.sok.lv/">lv</a> &middot; <a href="https://arcana.sok.lv/">arcana</a></nav>
+<span class="badge">Chapter 11 &middot; Act 2 &middot; ACT-II-SYSTEMD</span>
+<h1>Sixteen Timers Without Collisions or Secrets in .git/config</h1>
+<p class="sub">22 December 2026 &middot; Act II · Toolchain Trials, FSABC &amp; Zero-Token Discipline &middot; Spine 11/24 chapters</p>
+<div class="tldr"><strong>Key Signal</strong>Moving sixteen asynchronous site ingestion workers from brittle cron schedules to native systemd timers eliminated silent cron drops and overlapping database writelocks. Injecting credentials via runtime environment variables rather than embedding tokens into `.git/config` secured our local git registry mirrors against accidental commits.</div>
+<section class="card wiw">
+<h2>Was &rarr; Is &rarr; Will Be</h2>
+<ul><li><strong>Was:</strong> Chronological crontab jobs drifting unpredictably, causing concurrent Python scripts to collide inside shared DuckDB file handles and occasionally leaking API credentials into static git repository settings.</li><li><strong>Is:</strong> Sixteen specialized systemd timer units coordinating execution through file-level flock serialization, backed by runtime `GIT_CONFIG_COUNT` header injections that keep repository config files pristine.</li><li><strong>Will Be:</strong> A rock-solid infrastructure foundation for our ten active *.sok.lv subdomains capable of weathering unexpected power outages and network drops without manual intervention.</li></ul>
+</section>
+<section class="card">
+<h2>Chronicle Narrative</h2>
+<p>When you manage ten distinct sites—ranging from C. K. Ogden&#x27;s 850 Basic English word lists at `be850.sok.lv` to astronomical ephemeris calculators at `skychapter.sok.lv`—background automation becomes the beating heart of your daily routine. Early in the build, standard Unix cron jobs handled the heavy lifting of fetching Wikipedia revisions, compiling static Astro assets, and updating DuckDB snapshots. But cron is a blunt instrument. When a heavy ingestion job for `neural.sok.lv` ran long, a second overlapping cron trigger would fire, attempting to write to the same SQLite or DuckDB instance simultaneously. The result was corrupted state files and silent failures that only showed up when visiting a blank homepage.</p>
+<p>To solve this on our zero-budget debian-stellar-vapor node in Latvia, we migrated away from cron entirely in favor of native systemd timers and service units. Systemd gives us precise control over execution ordering, resource limits, and most importantly, concurrency. By wrapping our deterministic Python data collectors with `flock` file locks, we ensure that even if a timer triggers while a previous run is still crunching numbers, the new process cleanly yields or queues rather than trampling open database handles.</p>
+<p>Simultaneously, we audited our Git workflow. Early scripts occasionally injected authentication tokens directly into local `.git/config` files to push static site updates back to GitHub or internal mirrors, creating a dangerous exposure vector if a repository was ever public-facing. We replaced static file token storage with clean runtime environment variable injection using `GIT_CONFIG_COUNT` and associated overrides. Git receives its credentials in memory solely for the duration of the push operation, leaving the disk config spotless. This separation of persistence and execution keeps our codebase strictly aligned with zero-token discipline. Whether updating language modules on `lv.sok.lv` or synchronizing YouTube metadata for `@BasicEnglish40` and `@kraser`, the machinery hums along autonomously.</p>
+</section>
+<details class="card profi" id="profi-breakdown">
+<summary>Profi (tap) &mdash; FSABC Architecture, Metrics &amp; Execution</summary>
+<div class="profi-body">
+<ul><li><strong>Systemd Timer Architecture:</strong> Replaced legacy crontabs with individual `.timer` and `.service` pairs residing in user space, allowing granular logging via `journalctl` and reliable dependency chaining without root privileges.</li><li><strong>Flock Serialization:</strong> Wrapped resource-intensive Python ingestion routines in POSIX `flock` statements to guarantee atomic execution across our eleven DuckDB databases (ten site domains plus the master orchestrator).</li><li><strong>Runtime Git Config Injection:</strong> Avoided credential leaks by leveraging environment variables (`GIT_CONFIG_KEY_<em>` and `GIT_CONFIG_VALUE_</em>`) during git push routines, keeping repository configuration files entirely free of secrets.</li><li><strong>FSABC Integration:</strong> Strengthened the FSA (Full Self Agent) layer&#x27;s reliability, ensuring zero-token autonomous collectors never corrupt shared database locks during scheduled synchronizations.</li></ul>
+</div>
+</details>
+<section class="card">
+<h2>Next in the Spine</h2>
+<p>Having stabilized our background execution timers and secret-free git workflows, we turn our attention next to network resilience and graceful degradation when Wi-Fi drops or power cuts strike mid-build.</p>
+</section>
+<p style="margin:.9rem 0 1.35rem"><a class="btn ghost" href="https://story.sok.lv/chapters/chapter-10/">&larr; Chapter 10</a> <a class="btn" href="https://story.sok.lv/spine/">Full 24-Chapter Spine</a></p>
+<section class="card">
+<h2>Sources &amp; Verified Anchors</h2>
+<ul><li>[Sok.lv Main Portal](https://www.sok.lv/)</li><li>[Sok.lv Live Operations](https://www.sok.lv/live/)</li><li>[The FSABC Chronicle Story Hub](https://story.sok.lv/)</li><li>[Story Spine Index](https://story.sok.lv/spine/)</li><li>[Basic English 850 Portal](https://be850.sok.lv/)</li><li>[Latvian Language Portal](https://lv.sok.lv/)</li><li>[Basic English Wordlist](https://simple.wiktionary.org/wiki/Wiktionary:Basic_English_ordered_wordlist)</li><li>[@BasicEnglish40 YouTube Channel](https://www.youtube.com/@BasicEnglish40)</li><li>[@kraser YouTube Channel](https://www.youtube.com/@kraser)</li></ul>
+</section>
+<div class="boundary-note" role="note"><strong>Trust &amp; Editorial Boundary:</strong> <strong>story.sok.lv</strong> / <strong>KraSer Lab (Jūrmala, Latvia)</strong> chronicles deterministic open-web publishing and simulated telemetry (zero financial advice; unaffiliated with SOK SIA / sokla.lv).</div>
+<aside class="card related-network" aria-label="Related across sok.lv"><h3>Related across sok.lv</h3><ul class="rel-list"><li><strong><a href="https://eli5.sok.lv/year-of-the-rat-elemental-rats/">ELI5</a>:</strong> <a href="https://eli5.sok.lv/year-of-the-rat-elemental-rats/">Year of the Rat: The Great Race and Lucky Secrets</a> &mdash; <span class="rel-desc">How did a tiny rodent beat the Ox, the Tiger and a fire-breathing Dragon to lead the Chinese Zodiac? The Jade Emperor&#x27;s Great...</span></li><li><strong><a href="https://papersky.sok.lv/journal/2026-12-22/">Paper Sky</a>:</strong> <a href="https://papersky.sok.lv/journal/2026-12-22/">Chapter 25: Extreme Fear Sentiment Meets Cautious Cash-First Posture</a> <small class="rel-date">(2026-12-22)</small> &mdash; <span class="rel-desc">Simulated research log Chapter 25 tracks Bitcoin at $44,984.9 under a defensive WAIT stance with zero real money risk in Paper...</span></li><li><strong><a href="https://arcana.sok.lv/episodes/2026-12-21/">Arcana</a>:</strong> <a href="https://arcana.sok.lv/episodes/2026-12-21/">The Calculus of Grounding: From Zero-Point Leap to Tangible Balance</a> <small class="rel-date">(2026-12-21)</small> &mdash; <span class="rel-desc">Step cleanly into unconditioned curiosity, evaluate your root systems, and balance tangible trade-offs.</span></li></ul></aside>
+<aside class="ad-slot ad-aads" aria-label="Sponsored placement">
+<div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+  <iframe data-aa="2464774" src="//acceptable.a-ads.com/2464774/?size=Adaptive"
+          style="border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto" title="Advertisement"></iframe>
+</div>
+</aside>
+<footer>&copy; 2026 story.sok.lv (KraSer Lab &middot; Latvia) &middot; <a href="https://story.sok.lv/">home</a> &middot; <a href="https://story.sok.lv/spine/">book spine</a> &middot; <a href="https://story.sok.lv/archive/">archive</a> &middot; <a href="https://www.sok.lv/">www.sok.lv</a> &middot; <a href="https://www.sok.lv/live/">live</a> &middot; <a href="https://be850.sok.lv/">be850</a> &middot; <a href="https://eli5.sok.lv/">eli5</a> &middot; <a href="https://neural.sok.lv/">neural</a> &middot; <a href="https://arcana.sok.lv/">arcana</a> &middot; <a href="https://lv.sok.lv/">lv</a> &middot; <a href="https://skychapter.sok.lv/">skychapter</a> &middot; <a href="https://vita.sok.lv/">vita</a> &middot; <a href="https://papersky.sok.lv/">papersky</a> &middot; <a href="https://web.tribute.tg/d/IUB" target="_blank" rel="noopener noreferrer">support</a> &middot; <a href="https://www.sok.lv/privacy/">privacy</a></footer>
+</main>
+<div id="ck" hidden role="region" aria-label="Cookie notice">Anonymous traffic analytics. <button id="ck-ok" type="button">OK</button><button id="ck-no" type="button">Essential only</button></div>
+<script>
+(function(){
+  var box = document.getElementById('ck');
+  function save(v){ try{ localStorage.setItem('ck', v); }catch(e){ } box.hidden = true; }
+  var s = null; try{ s = localStorage.getItem('ck'); }catch(e){ }
+  if (s === 'ok' && window.gtag) { gtag('consent', 'update', {analytics_storage: 'granted'}); }
+  if (box) {
+    box.hidden = !!s;
+    document.getElementById('ck-ok').onclick = function(){ save('ok'); if (window.gtag) { gtag('consent', 'update', {analytics_storage: 'granted'}); } };
+    document.getElementById('ck-no').onclick = function(){ save('no'); };
+  }
+})();
+</script>
+<script type="text/javascript">
+var infolinks_pid = 3450404;
+var infolinks_wsid = 0;
+</script>
+<script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
+</body>
+</html>
