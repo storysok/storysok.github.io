@@ -4,7 +4,7 @@
 <link>https://story.sok.lv/</link>
 <description>Minimal Budget, Ten Sites: The FSABC Chronicle — serialized Profi-ELI5 techno-autobiography &amp; 24-chapter KDP book spine chronicling the 10-domain FSABC sok.lv network on $0 infra.</description>
 <language>en-us</language>
-<lastBuildDate>Thu, 24 Dec 2026 05:47:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 08:37:36 +0000</lastBuildDate>
 <item><title>One Visual Grammar Across Ten Specialized Subdomains</title><link>https://story.sok.lv/chapters/chapter-13/</link><guid isPermaLink="true">https://story.sok.lv/chapters/chapter-13/</guid><description>Ten specialized *.sok.lv subdomains adopt a shared Obsidian and Sky visual system with lazy video facades, SVG tarot spreads, and Consent Mode v2.</description><pubDate>Thu, 24 Dec 2026 05:45:00 +0000</pubDate></item>
 <item><title>Graceful Degradation When Wi-Fi Drops or Power Cuts Mid-Build</title><link>https://story.sok.lv/chapters/chapter-12/</link><guid isPermaLink="true">https://story.sok.lv/chapters/chapter-12/</guid><description>Implementing NOOP_OFFLINE preflight guards, dead proxy cleanup, DuckDB WAL checkpointing, and boot reconcilers for zero-budget resilience.</description><pubDate>Wed, 23 Dec 2026 05:45:00 +0000</pubDate></item>
 <item><title>Sixteen Timers Without Collisions or Secrets in .git/config</title><link>https://story.sok.lv/chapters/chapter-11/</link><guid isPermaLink="true">https://story.sok.lv/chapters/chapter-11/</guid><description>Eliminating cron drift and Git credential leaks by pairing systemd timer concurrency locks with runtime environment injection.</description><pubDate>Tue, 22 Dec 2026 05:45:00 +0000</pubDate></item>
