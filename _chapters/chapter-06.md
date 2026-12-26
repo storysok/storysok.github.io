@@ -35,7 +35,7 @@ Crucially, for sequential educational tracks on `lv.sok.lv`, the canonical clust
 ## Profi Breakdown
 
 - **FSA Deterministic Clustering Engine:** Python routines compute normalized title slugs and perform deterministic string distance matching against pre-seeded DuckDB reference tables of Wikipedia canonical entities.
-- **FSB Trust Zone Isolation:** Aggregated topic hubs reside strictly in Trust Zone 1 (`eli5.sok.lv`, `be850.sok.lv`, `lv.sok.lv`), guaranteeing that ad placements and affiliate links on static pages match Google AdSense readiness standards without duplicate content flags.
+- **FSB Trust Zone Isolation:** Aggregated topic hubs reside strictly in Trust Zone 1 (`eli5.sok.lv`, `be850.sok.lv`, `lv.sok.lv`), guaranteeing that ad placements and affiliate links on static pages stay policy-clean without duplicate content flags (with Google AdSense currently paused / on hold per Privacy).
 - **FSC Telemetry Tracking:** The 11-DuckDB architecture logs every YouTube video ID alongside its assigned `canonical_topic_id`, flagging unmatched or orphan videos during static site compilation before deployment.
 - **Model 1 Integration:** By bundling long-form explainers and short-form video overviews onto single Wikipedia-anchored web pages, viewer retention increases, maximizing programmatic ad opportunities across static endpoints.
 
