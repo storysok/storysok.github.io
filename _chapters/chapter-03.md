@@ -29,7 +29,7 @@ Meanwhile, `www.sok.lv/live/` opens the books in public: eleven DuckDB files syn
 
 ## Profi Breakdown
 - **Four Google-Only Business Models Grounded Across Ten Domains:**
-  1. **Educational Portals + YouTube/Shorts Ads & Sponsorships:** Pair `@BasicEnglish40` and `@kraser` playlists cleanly with static canonical readers (`be850`, `eli5`, `lv`, `neural`, `vita`) monetized via privacy-aware ads (`AADS`, selective `Infolinks`, AdSense readiness) and domain-isolated affiliate tags (`affiliates.yaml`).
+  1. **Educational Portals + YouTube/Shorts Ads & Sponsorships:** Pair `@BasicEnglish40` and `@kraser` playlists cleanly with static canonical readers (`be850`, `eli5`, `lv`, `neural`, `vita`) monetized via privacy-aware ads (`AADS`, selective `Infolinks`, with Google AdSense currently paused / on hold pending review) and domain-isolated affiliate tags (`affiliates.yaml`).
   2. **Profi-ELI5 Serial Chronicle -> Non-Exclusive Amazon KDP Book:** Publish `story.sok.lv` openly under a 4-Act, 24-chapter outline (`/spine/`), then compile the completed manuscript into non-exclusive Kindle and paperback editions without locking web readers out.
   3. **Structured Study Packs:** Bundle validated BE850 spiral word decks, Visual Mnemonic mappings, and Latvian A1->B2 grammar/recall sets directly from DuckDB exports.
   4. **FSABC Autonomous Pipeline Blueprint:** Package the deterministic Script-First stack (`sok-engine`, `sok-trade` paper desk, `boot_reconcile.py`, DuckDB + GitHub Pages + Sheets bus) for builders deploying zero-cost solo media infrastructure.
