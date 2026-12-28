@@ -1,15 +1,15 @@
 # story.sok.lv — Minimal Budget, Ten Sites: The FSABC Chronicle (KDP Spine)
 
-> Serialized Profi-ELI5 techno-autobiography chronicling KraSer Lab's 10-domain FSABC network on $0 infra, structured for a 24-chapter non-exclusive Amazon KDP book. Updated 2026-12-27.
+> Serialized Profi-ELI5 techno-autobiography chronicling KraSer Lab's 10-domain FSABC network on $0 infra, structured for a 24-chapter non-exclusive Amazon KDP book. Updated 2026-12-28.
 
-## Latest Chapter (Ch 16 · Act 3)
-- [Anchoring Latvian A1 to B2 Narrative on Basic English 850 Roots](https://story.sok.lv/chapters/chapter-16/)
-- Milestone: ACT-III-LV-SOK
+## Latest Chapter (Ch 17 · Act 3)
+- [Neural Papers and Arcana Mirrors: Reusing Zero-Token Pipelines](https://story.sok.lv/chapters/chapter-17/)
+- Milestone: ACT-III-NEURAL-ARCANA
 
 ## Key Pages
 - [Chronicle Home](https://story.sok.lv/)
 - [24-Chapter KDP Spine](https://story.sok.lv/spine/)
-- [Chapter Archive (16 live)](https://story.sok.lv/archive/)
+- [Chapter Archive (17 live)](https://story.sok.lv/archive/)
 - [RSS](https://story.sok.lv/rss.xml) | [Sitemap](https://story.sok.lv/sitemap.xml)
 
 ## Network Domains (10)
