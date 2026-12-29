@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode v2: denied by default -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJ0Y7GCCC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TJ0Y7GCCC3');
+</script>
+<title>Ch 18: Closing the Telemetry Loop With Zero-Token Analytics Sync | story.sok.lv</title>
+<meta name="description" content="How deterministic Python collectors pull Search Console queries, GA4 events, and YouTube metrics straight into DuckDB without spending a single AI token.">
+<link rel="canonical" href="https://story.sok.lv/chapters/chapter-18/">
+<link rel="alternate" type="application/rss+xml" title="Minimal Budget, Ten Sites: The FSABC Chronicle (story.sok.lv)" href="https://story.sok.lv/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ch 18: Closing the Telemetry Loop With Zero-Token Analytics Sync | story.sok.lv">
+<meta property="og:description" content="How deterministic Python collectors pull Search Console queries, GA4 events, and YouTube metrics straight into DuckDB without spending a single AI token.">
+<meta property="og:url" content="https://story.sok.lv/chapters/chapter-18/">
+<meta property="og:site_name" content="story.sok.lv">
+<meta property="og:image" content="https://story.sok.lv/assets/story-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0E14">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<style>:root{--bg-base:#0B0E14;--bg-surface:#111827;--bg-elevated:#1F2937;--text-main:#F8FAFC;--text-muted:#94A3B8;--border:#273549;--accent:#F59E0B;--accent-2:#38BDF8;--badge-bg:rgba(245,158,11,.14);--bg:var(--bg-base);--fg:var(--text-main);--mut:var(--text-muted);--card:var(--bg-surface);--bdr:var(--border);--acc:var(--accent)}*{box-sizing:border-box}body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg-base);background-image:radial-gradient(840px 300px at 14% -80px,rgba(245,158,11,.11),transparent 72%),radial-gradient(640px 240px at 90% -60px,rgba(56,189,248,.10),transparent 72%);color:var(--text-main)}main{max-width:50rem;margin:0 auto;padding:2.4rem 1.25rem}h1{font-size:clamp(1.75rem,4.5vw,2.25rem);line-height:1.2;margin:.35rem 0 .6rem}.sub{color:var(--text-muted);font-size:1.02rem;margin:0 0 1.4rem}.badge{display:inline-block;background:var(--badge-bg);color:#FCD34D;border:1px solid rgba(245,158,11,.36);border-radius:999px;padding:.18rem .65rem;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.badge.planned{background:rgba(56,189,248,.12);color:#7DD3FC;border-color:rgba(56,189,248,.30)}.nav{display:flex;flex-wrap:wrap;gap:.35rem .85rem;font-size:.9rem;margin:0 0 1.65rem;color:var(--text-muted);padding:.6rem .9rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px}.nav a{color:var(--accent);text-decoration:none;font-weight:500}.nav a:hover{color:var(--accent-2)}.tldr{background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(56,189,248,.08));border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:.95rem 1.15rem;margin:0 0 1.35rem;font-size:.97rem}.tldr strong{color:var(--accent);margin-right:.35rem}.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.45rem;margin:0 0 1.35rem}.card h2,.card h3{margin:.1rem 0 .65rem;color:var(--text-main)}.card p{margin:.58rem 0}.card ul,.card ol{margin:.45rem 0;padding-left:1.25rem}.card li{margin:.38rem 0}.wiw{border-left:3px solid var(--accent-2)}a{color:var(--accent);text-decoration:underline dotted;text-underline-offset:4px}a:hover{color:var(--accent-2)}details.profi summary{cursor:pointer;font-size:1.1rem;font-weight:700;list-style:none;color:var(--accent)}details.profi summary::-webkit-details-marker{display:none}details.profi summary::after{content:' ▾';color:var(--accent-2);font-size:.95rem}details.profi .profi-body{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--border)}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin:.9rem 0 1.1rem}.kpi{background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:.8rem .95rem}.kpi-val{font-size:1.35rem;font-weight:800;color:var(--accent);line-height:1.15}.kpi-lbl{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem}.pbar{height:10px;border-radius:999px;background:var(--bg-elevated);border:1px solid var(--border);overflow:hidden;margin:.6rem 0}.pfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}.btn{display:inline-block;background:var(--accent);color:#0B0E14;border:0;border-radius:999px;padding:.52rem 1.15rem;text-decoration:none;font-weight:700;font-size:.9rem;margin:.25rem .4rem 0 0}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.boundary-note{margin-top:.8rem;padding:.7rem .9rem;background:var(--bg-elevated);border:1px solid var(--border);border-left:3px solid var(--accent-2);border-radius:8px;font-size:.87rem;color:var(--text-muted)}.mast{margin:0 0 1.35rem}.mast-meta{color:var(--text-muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.2em;margin:0 0 .5rem}.note{color:var(--text-muted);font-size:.9rem;margin:.65rem 0 0}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.48rem;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--text-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}caption{caption-side:top;text-align:left;color:var(--text-muted);font-size:.82rem;font-weight:600;margin:0 0 .45rem}tr.act-group th{background:var(--bg-elevated);color:var(--accent-2);font-size:.78rem;letter-spacing:.05em;padding:.42rem .55rem;border-top:1px solid var(--border)}.ad-slot{margin:1.5rem 0}#ck{position:fixed;left:10px;bottom:10px;z-index:9;background:var(--bg-elevated);border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:13px;line-height:1.45;max-width:min(92vw,470px);box-shadow:0 4px 16px rgba(0,0,0,.35)}#ck button{border:0;border-radius:999px;padding:.25rem .65rem;font:600 12px/1.3 inherit;background:var(--accent);color:#0B0E14;cursor:pointer;margin-left:.3rem}#ck #ck-no{background:transparent;color:var(--accent);border:1px solid var(--border)}footer{color:var(--text-muted);font-size:.85rem;margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--border)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "Minimal Budget, Ten Sites: The FSABC Chronicle", "url": "https://story.sok.lv/", "publisher": {"@type": "Organization", "name": "KraSer Lab (Jūrmala, Latvia)"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Closing the Telemetry Loop With Zero-Token Analytics Sync", "description": "How deterministic Python collectors pull Search Console queries, GA4 events, and YouTube metrics straight into DuckDB without spending a single AI token.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "image": "https://story.sok.lv/assets/story-og.png", "author": {"@type": "Person", "name": "KraSer Lab"}, "publisher": {"@type": "Organization", "name": "KraSer Lab (Jūrmala, Latvia)"}, "isPartOf": {"@type": "Book", "name": "Minimal Budget, Ten Sites: The FSABC Chronicle", "url": "https://story.sok.lv/spine/"}, "mainEntityOfPage": "https://story.sok.lv/chapters/chapter-18/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "story.sok.lv", "item": "https://story.sok.lv/"}, {"@type": "ListItem", "position": 2, "name": "Book Spine", "item": "https://story.sok.lv/spine/"}, {"@type": "ListItem", "position": 3, "name": "Chapter 18", "item": "https://story.sok.lv/chapters/chapter-18/"}]}
+</script>
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Site"><a href="https://story.sok.lv/">home</a> &middot; <a href="https://story.sok.lv/spine/">book spine</a> &middot; <a href="https://story.sok.lv/archive/">archive</a> &middot; <a href="https://www.sok.lv/">www.sok.lv</a> &middot; <a href="https://www.sok.lv/live/">live</a> &middot; <a href="https://be850.sok.lv/">be850</a> &middot; <a href="https://eli5.sok.lv/">eli5</a> &middot; <a href="https://neural.sok.lv/">neural</a> &middot; <a href="https://lv.sok.lv/">lv</a> &middot; <a href="https://arcana.sok.lv/">arcana</a></nav>
+<span class="badge">Chapter 18 &middot; Act 3 &middot; ACT-III-TELEMETRY</span>
+<h1>Closing the Telemetry Loop With Zero-Token Analytics Sync</h1>
+<p class="sub">29 December 2026 &middot; Act III · Ten Domains, Live Telemetry &amp; Resilience &middot; Spine 18/24 chapters</p>
+<div class="tldr"><strong>Key Signal</strong>Building ten static web domains and two educational YouTube channels means nothing if traffic signals remain trapped inside proprietary web dashboards. By wiring Google Search Console, Google Analytics 4, and the YouTube Data API v3 directly into local DuckDB tables and Google Sheets registries, our solo lab turned disjointed metrics into deterministic weekly topic optimization without spending a single AI token.</div>
+<section class="card wiw">
+<h2>Was &rarr; Is &rarr; Will Be</h2>
+<ul><li><strong>Was:</strong> Manually opening three browser consoles across ten domains to see whether searchers were finding Basic English grammar pages, arXiv summaries, or ephemeris tables.</li><li><strong>Is:</strong> An automated headless collector pipeline that dumps Search Console search impressions, GA4 engagement times, and channel telemetry into local columnar files and bidirectional control sheets every dawn.</li><li><strong>Will Be:</strong> Feeding these empirical keyword clusters directly into the editorial calendar of Model 1 educational videos and the Model 2 non-exclusive book drafts without guesswork.</li></ul>
+</section>
+<section class="card">
+<h2>Chronicle Narrative</h2>
+<p>By late December 2026, our home server in Jūrmala, Latvia was steadily humming. With ten active subdomains live across GitHub Pages and Cloudflare, plus 2,857 published videos and shorts across [@BasicEnglish40](https://www.youtube.com/@BasicEnglish40) and [@kraser](https://www.youtube.com/@kraser), the sheer volume of incoming signals threatened to become a full-time monitoring job.</p>
+<p>Every creator knows the creeping distraction of analytics dashboards. You log into Google Search Console to see if [be850.sok.lv](https://be850.sok.lv/) is ranking for Ogden word lists referenced from Simple English Wikipedia, and thirty minutes later you are mindlessly clicking graphs instead of improving documentation. Worse, standard dashboards isolate information in silos: search impressions live in Search Console, reader retention sits in GA4, and video completions hide behind YouTube Studio.</p>
+<p>To protect creative focus, we applied our core FSABC rule: let deterministic scripts do the boring legwork. We wrote a single Python collector suite, locked down by systemd timers on our debian-stellar-vapor workstation. Every morning at 04:00, service account keys query the Google Search Console API for site search queries, the GA4 Data API for engagement durations across all ten properties, and the YouTube Data API v3 for view velocity on both channels.</p>
+<p>Instead of sending these logs into an expensive cloud data warehouse, the script appends them directly into local DuckDB partitions on disk. A secondary pass writes a lightweight executive digest into a single Google Sheets worksheet.</p>
+<p>Suddenly, the entire network became transparent at a single glance. We could see within three seconds that visitors searching for the C. K. Ogden vocabulary on [be850.sok.lv/words/](https://be850.sok.lv/words/) were also clicking through to our Simple Wiktionary cross-references, while technical readers on [neural.sok.lv](https://neural.sok.lv/) favored paper summaries paired with [@kraser](https://www.youtube.com/@kraser) breakdowns. The feedback loop was closed—not with hand-waving predictions, but with clean, cold, zero-token telemetry.</p>
+</section>
+<details class="card profi" id="profi-breakdown">
+<summary>Profi (tap) &mdash; FSABC Architecture, Metrics &amp; Execution</summary>
+<div class="profi-body">
+<ul><li><strong>FSC Telemetry Ingestion Architecture:</strong> The analytics engine executes via an isolated systemd service, obtaining read-only tokens via standard Google Service Account JSON credentials without billing overhead.</li><li><strong>Google Search Console Sync:</strong> Pulls daily aggregated query, page, device, and country dimensions for all 10 registered subdomains (`*.sok.lv`), filtering out internal development hits and persisting raw arrays straight into the analytical DuckDB database.</li><li><strong>GA4 Realtime &amp; Daily Reporting:</strong> Extracts page engagement times, scroll milestones, and external outbound link clicks, mapping user journeys across Trust Zones (such as transitions from [story.sok.lv](https://story.sok.lv/) to educational hubs).</li><li><strong>YouTube Data API v3 Pipeline:</strong> Collects video-level statistics (view counts, likes, comment totals, and short-form retention ratios) across [@BasicEnglish40](https://www.youtube.com/@BasicEnglish40) and [@kraser](https://www.youtube.com/@kraser), anchoring performance back to the date and topic metadata.</li><li><strong>Topic Optimizer Engine:</strong> A deterministic SQL query inside DuckDB cross-references search queries exhibiting high impression velocity with existing YouTube titles and website headings, flagging missing vocabulary or paper gaps into our Google Sheets editorial registry.</li><li><strong>Monetization &amp; Privacy Isolation:</strong> Analytics collection respects visitor trust completely; Google AdSense remains paused / on hold pending review, ensuring zero unvetted tracking scripts contaminate canonical reference pages.</li></ul>
+</div>
+</details>
+<section class="card">
+<h2>Next in the Spine</h2>
+<p>With live search and video telemetry streaming reliably into local DuckDB tables, Chapter 19 explores how we introduce ethical ad units and non-intrusive monetization without compromising page speed or editorial trust.</p>
+</section>
+<p style="margin:.9rem 0 1.35rem"><a class="btn ghost" href="https://story.sok.lv/chapters/chapter-17/">&larr; Chapter 17</a> <a class="btn" href="https://story.sok.lv/spine/">Full 24-Chapter Spine</a></p>
+<section class="card">
+<h2>Sources &amp; Verified Anchors</h2>
+<ul><li>[sok.lv Network Live Telemetry &amp; Desk Status](https://www.sok.lv/live/)</li><li>[sok.lv Architecture and Core System Registry](https://www.sok.lv/about/)</li><li>[story.sok.lv Chapter Spine Directory](https://story.sok.lv/spine/)</li><li>[C. K. Ogden Basic English 850 Reference Portal](https://be850.sok.lv/)</li><li>[Basic English Ordered Vocabulary Index](https://be850.sok.lv/words/)</li><li>[ELI5 Explainer Hub](https://eli5.sok.lv/)</li><li>[Neural Research &amp; Daily arXiv Summaries](https://neural.sok.lv/)</li><li>[Arcana Daily Wisdom Portal](https://arcana.sok.lv/)</li><li>[LV Story Latvian Language Modules](https://lv.sok.lv/)</li><li>[SkyChapter Computed Astronomical Ephemeris](https://skychapter.sok.lv/)</li><li>[Vita Wellness &amp; Micronutrient Portal](https://vita.sok.lv/)</li><li>[PaperSky Open Access Research Mirrors](https://papersky.sok.lv/)</li><li>[@BasicEnglish40 Educational Channel](https://www.youtube.com/@BasicEnglish40)</li><li>[@kraser Educational &amp; Systems Channel](https://www.youtube.com/@kraser)</li><li>[Simple English Wikipedia: Basic English](https://simple.wikipedia.org/wiki/Basic_English)</li><li>[Simple Wiktionary: Basic English Ordered Wordlist](https://simple.wiktionary.org/wiki/Wiktionary:Basic_English_ordered_wordlist)</li><li>[Latvian Language History (lv.wikipedia)](https://lv.wikipedia.org/wiki/Latvie%C5%A1u_valoda)</li><li>[Chapter 17: Neural Papers and Arcana Mirrors: Reusing Zero-Token Pipelines](https://story.sok.lv/chapters/chapter-17/)</li></ul>
+</section>
+<div class="boundary-note" role="note"><strong>Trust &amp; Editorial Boundary:</strong> <strong>story.sok.lv</strong> / <strong>KraSer Lab (Jūrmala, Latvia)</strong> chronicles deterministic open-web publishing and simulated telemetry (zero financial advice; unaffiliated with SOK SIA / sokla.lv).</div>
+<aside class="card related-network" aria-label="Related across sok.lv"><h3>Related across sok.lv</h3><ul class="rel-list"><li><strong><a href="https://papersky.sok.lv/journal/2026-12-29/">Paper Sky</a>:</strong> <a href="https://papersky.sok.lv/journal/2026-12-29/">Chapter 32: Extreme Fear Meets 4H Resilience While Paper Ledger Stands Ground</a> <small class="rel-date">(2026-12-29)</small> &mdash; <span class="rel-desc">BTC trades at $49,058.1 holding WAIT on 2026-12-29 amid Extreme Fear, tracked in Paper Sky&#x27;s 100% educational simulated risk...</span></li><li><strong><a href="https://eli5.sok.lv/vitamins-13-tiny-helpers/">ELI5</a>:</strong> <a href="https://eli5.sok.lv/vitamins-13-tiny-helpers/">Why Your Body Can&#x27;t Live Without These 13 Tiny Helpers!</a> &mdash; <span class="rel-desc">Why do parents keep telling you to eat your greens? Because of 13 tiny, invisible helpers called vitamins</span></li><li><strong><a href="https://neural.sok.lv/episodes/2026-12-29/">Neural</a>:</strong> <a href="https://neural.sok.lv/episodes/2026-12-29/">NumericBridge: Fixing Cross-Hardware Numerical Discrepancies at Scale</a> <small class="rel-date">(2026-12-29)</small> &mdash; <span class="rel-desc">An open-source agentic framework diagnoses and resolves numerical drift between GPU and NPU hardware stacks.</span></li></ul></aside>
+<aside class="ad-slot ad-aads" aria-label="Sponsored placement">
+<div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+  <iframe data-aa="2464774" src="//acceptable.a-ads.com/2464774/?size=Adaptive"
+          style="border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto" title="Advertisement"></iframe>
+</div>
+</aside>
+<footer>&copy; 2026 story.sok.lv (KraSer Lab &middot; Latvia) &middot; <a href="https://story.sok.lv/">home</a> &middot; <a href="https://story.sok.lv/spine/">book spine</a> &middot; <a href="https://story.sok.lv/archive/">archive</a> &middot; <a href="https://www.sok.lv/">www.sok.lv</a> &middot; <a href="https://www.sok.lv/live/">live</a> &middot; <a href="https://be850.sok.lv/">be850</a> &middot; <a href="https://eli5.sok.lv/">eli5</a> &middot; <a href="https://neural.sok.lv/">neural</a> &middot; <a href="https://arcana.sok.lv/">arcana</a> &middot; <a href="https://lv.sok.lv/">lv</a> &middot; <a href="https://skychapter.sok.lv/">skychapter</a> &middot; <a href="https://vita.sok.lv/">vita</a> &middot; <a href="https://papersky.sok.lv/">papersky</a> &middot; <a href="https://story.sok.lv/rss.xml">rss</a> &middot; <a href="https://web.tribute.tg/d/IUB" target="_blank" rel="noopener noreferrer">support</a> &middot; <a href="https://www.sok.lv/privacy/">privacy</a></footer>
+</main>
+<div id="ck" hidden role="region" aria-label="Cookie notice">Anonymous traffic analytics. <button id="ck-ok" type="button">OK</button><button id="ck-no" type="button">Essential only</button></div>
+<script>
+(function(){
+  var box = document.getElementById('ck');
+  function save(v){ try{ localStorage.setItem('ck', v); }catch(e){ } box.hidden = true; }
+  var s = null; try{ s = localStorage.getItem('ck'); }catch(e){ }
+  if (s === 'ok' && window.gtag) { gtag('consent', 'update', {analytics_storage: 'granted'}); }
+  if (box) {
+    box.hidden = !!s;
+    document.getElementById('ck-ok').onclick = function(){ save('ok'); if (window.gtag) { gtag('consent', 'update', {analytics_storage: 'granted'}); } };
+    document.getElementById('ck-no').onclick = function(){ save('no'); };
+  }
+})();
+</script>
+<script type="text/javascript">
+var infolinks_pid = 3450404;
+var infolinks_wsid = 0;
+</script>
+<script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
+<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(function(){});});}</script>
+</body>
+</html>
