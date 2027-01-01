@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Consent Mode v2: denied by default -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TJ0Y7GCCC3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TJ0Y7GCCC3');
+</script>
+<title>Ch 21: Productizing Spiral Wordlists Into Structured Study Packs | story.sok.lv</title>
+<meta name="description" content="How validated DuckDB wordlists from BE850 and Latvian A1-B2 modules compile into printable study decks and audio cards.">
+<link rel="canonical" href="https://story.sok.lv/chapters/chapter-21/">
+<link rel="alternate" type="application/rss+xml" title="Minimal Budget, Ten Sites: The FSABC Chronicle (story.sok.lv)" href="https://story.sok.lv/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ch 21: Productizing Spiral Wordlists Into Structured Study Packs | story.sok.lv">
+<meta property="og:description" content="How validated DuckDB wordlists from BE850 and Latvian A1-B2 modules compile into printable study decks and audio cards.">
+<meta property="og:url" content="https://story.sok.lv/chapters/chapter-21/">
+<meta property="og:site_name" content="story.sok.lv">
+<meta property="og:image" content="https://story.sok.lv/assets/story-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0E14">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<style>:root{--bg-base:#0B0E14;--bg-surface:#111827;--bg-elevated:#1F2937;--text-main:#F8FAFC;--text-muted:#94A3B8;--border:#273549;--accent:#F59E0B;--accent-2:#38BDF8;--badge-bg:rgba(245,158,11,.14);--bg:var(--bg-base);--fg:var(--text-main);--mut:var(--text-muted);--card:var(--bg-surface);--bdr:var(--border);--acc:var(--accent)}*{box-sizing:border-box}body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg-base);background-image:radial-gradient(840px 300px at 14% -80px,rgba(245,158,11,.11),transparent 72%),radial-gradient(640px 240px at 90% -60px,rgba(56,189,248,.10),transparent 72%);color:var(--text-main)}main{max-width:50rem;margin:0 auto;padding:2.4rem 1.25rem}h1{font-size:clamp(1.75rem,4.5vw,2.25rem);line-height:1.2;margin:.35rem 0 .6rem}.sub{color:var(--text-muted);font-size:1.02rem;margin:0 0 1.4rem}.badge{display:inline-block;background:var(--badge-bg);color:#FCD34D;border:1px solid rgba(245,158,11,.36);border-radius:999px;padding:.18rem .65rem;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}.badge.planned{background:rgba(56,189,248,.12);color:#7DD3FC;border-color:rgba(56,189,248,.30)}.nav{display:flex;flex-wrap:wrap;gap:.35rem .85rem;font-size:.9rem;margin:0 0 1.65rem;color:var(--text-muted);padding:.6rem .9rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px}.nav a{color:var(--accent);text-decoration:none;font-weight:500}.nav a:hover{color:var(--accent-2)}.tldr{background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(56,189,248,.08));border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:.95rem 1.15rem;margin:0 0 1.35rem;font-size:.97rem}.tldr strong{color:var(--accent);margin-right:.35rem}.card{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.45rem;margin:0 0 1.35rem}.card h2,.card h3{margin:.1rem 0 .65rem;color:var(--text-main)}.card p{margin:.58rem 0}.card ul,.card ol{margin:.45rem 0;padding-left:1.25rem}.card li{margin:.38rem 0}.wiw{border-left:3px solid var(--accent-2)}a{color:var(--accent);text-decoration:underline dotted;text-underline-offset:4px}a:hover{color:var(--accent-2)}details.profi summary{cursor:pointer;font-size:1.1rem;font-weight:700;list-style:none;color:var(--accent)}details.profi summary::-webkit-details-marker{display:none}details.profi summary::after{content:' ▾';color:var(--accent-2);font-size:.95rem}details.profi .profi-body{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--border)}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin:.9rem 0 1.1rem}.kpi{background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:.8rem .95rem}.kpi-val{font-size:1.35rem;font-weight:800;color:var(--accent);line-height:1.15}.kpi-lbl{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem}.pbar{height:10px;border-radius:999px;background:var(--bg-elevated);border:1px solid var(--border);overflow:hidden;margin:.6rem 0}.pfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}.btn{display:inline-block;background:var(--accent);color:#0B0E14;border:0;border-radius:999px;padding:.52rem 1.15rem;text-decoration:none;font-weight:700;font-size:.9rem;margin:.25rem .4rem 0 0}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.boundary-note{margin-top:.8rem;padding:.7rem .9rem;background:var(--bg-elevated);border:1px solid var(--border);border-left:3px solid var(--accent-2);border-radius:8px;font-size:.87rem;color:var(--text-muted)}.mast{margin:0 0 1.35rem}.mast-meta{color:var(--text-muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.2em;margin:0 0 .5rem}.note{color:var(--text-muted);font-size:.9rem;margin:.65rem 0 0}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.48rem;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--text-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}caption{caption-side:top;text-align:left;color:var(--text-muted);font-size:.82rem;font-weight:600;margin:0 0 .45rem}tr.act-group th{background:var(--bg-elevated);color:var(--accent-2);font-size:.78rem;letter-spacing:.05em;padding:.42rem .55rem;border-top:1px solid var(--border)}.ad-slot{margin:1.5rem 0}#ck{position:fixed;left:10px;bottom:10px;z-index:9;background:var(--bg-elevated);border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:13px;line-height:1.45;max-width:min(92vw,470px);box-shadow:0 4px 16px rgba(0,0,0,.35)}#ck button{border:0;border-radius:999px;padding:.25rem .65rem;font:600 12px/1.3 inherit;background:var(--accent);color:#0B0E14;cursor:pointer;margin-left:.3rem}#ck #ck-no{background:transparent;color:var(--accent);border:1px solid var(--border)}footer{color:var(--text-muted);font-size:.85rem;margin-top:2.2rem;padding-top:1.1rem;border-top:1px solid var(--border)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebSite", "name": "Minimal Budget, Ten Sites: The FSABC Chronicle", "url": "https://story.sok.lv/", "publisher": {"@type": "Organization", "name": "KraSer Lab (Jūrmala, Latvia)"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Productizing Spiral Wordlists Into Structured Study Packs", "description": "How validated DuckDB wordlists from BE850 and Latvian A1-B2 modules compile into printable study decks and audio cards.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "en", "image": "https://story.sok.lv/assets/story-og.png", "author": {"@type": "Person", "name": "KraSer Lab"}, "publisher": {"@type": "Organization", "name": "KraSer Lab (Jūrmala, Latvia)"}, "isPartOf": {"@type": "Book", "name": "Minimal Budget, Ten Sites: The FSABC Chronicle", "url": "https://story.sok.lv/spine/"}, "mainEntityOfPage": "https://story.sok.lv/chapters/chapter-21/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "story.sok.lv", "item": "https://story.sok.lv/"}, {"@type": "ListItem", "position": 2, "name": "Book Spine", "item": "https://story.sok.lv/spine/"}, {"@type": "ListItem", "position": 3, "name": "Chapter 21", "item": "https://story.sok.lv/chapters/chapter-21/"}]}
+</script>
+</head>
+<body>
+<main>
+<nav class="nav" aria-label="Site"><a href="https://story.sok.lv/">home</a> &middot; <a href="https://story.sok.lv/spine/">book spine</a> &middot; <a href="https://story.sok.lv/archive/">archive</a> &middot; <a href="https://www.sok.lv/">www.sok.lv</a> &middot; <a href="https://www.sok.lv/live/">live</a> &middot; <a href="https://be850.sok.lv/">be850</a> &middot; <a href="https://eli5.sok.lv/">eli5</a> &middot; <a href="https://neural.sok.lv/">neural</a> &middot; <a href="https://lv.sok.lv/">lv</a> &middot; <a href="https://arcana.sok.lv/">arcana</a></nav>
+<span class="badge">Chapter 21 &middot; Act 4 &middot; ACT-IV-STUDY-PACKS</span>
+<h1>Productizing Spiral Wordlists Into Structured Study Packs</h1>
+<p class="sub">1 January 2027 &middot; Act IV · Monetization, Study Packs &amp; Amazon KDP Edition &middot; Spine 21/24 chapters</p>
+<div class="tldr"><strong>Key Signal</strong>With search and LLM legibility established across the ten-site network, the focus shifts to Model 3 of the FSABC business blueprint: packaging validated language datasets into standalone study packs. Instead of rebuilding lessons from scratch, deterministic Python builders now transform existing DuckDB rows from `be850.sok.lv` and `lv.sok.lv` into printable vocabulary decks, Latvian case drills, and playlist-linked audio cards at $0.00 infrastructure cost.</div>
+<section class="card wiw">
+<h2>Was &rarr; Is &rarr; Will Be</h2>
+<ul><li><strong>Was:</strong> C. K. Ogden&#x27;s 850 Basic English spiral and the Latvian A1-to-B2 modules lived primarily as static reference pages and scattered video playlists, requiring learners to manually piece together review sheets.</li><li><strong>Is:</strong> A unified zero-token export pipeline reads directly from the validated DuckDB tables on `debian-stellar-vapor` to assemble printable BE850 decks, Latvian noun-case drills, and QR-ready audio card references tied to the 2,876-video catalog across 25 YouTube playlists.</li><li><strong>Will Be:</strong> Reusable, open-reference study workbooks and downloadable companion packs that monetize ethically without paywalling the core web portals, laying the formatting groundwork for the non-exclusive Amazon KDP edition.</li></ul>
+</section>
+<section class="card">
+<h2>Chronicle Narrative</h2>
+<p>Every language learner eventually hits the same wall on the open web: you find a clear explanation, watch a helpful clip, nod along, and three days later forget half the vocabulary because nothing sat on your desk in a structured review loop. Standing up ten static portals on GitHub Pages solved the reference problem, and the YouTube catalog solved the listening problem, yet a gap remained between browsing a screen in Jūrmala, Latvia and sitting down with a pencil to drill fifty core words.</p>
+<p>Think of the data pipeline like a well-organized kitchen pantry rather than a restaurant that cooks every dish by hand. All through 2026, from the first `@BasicEnglish40` upload on 2026-01-14 and `@kraser` launch on 2026-03-16 through the August 2026 NotebookLM short-form video wave and the first Shorts in late August, every lesson was anchored to real public sources—Wikipedia, Simple Wiktionary&#x27;s Basic English ordered wordlist, and Latvian language references on `lv.wikipedia.org`. By the Act II-to-III midpoint on 2026-12-13, those records were no longer loose markdown notes; they lived inside eleven synchronized DuckDB databases guarded by deterministic validators.</p>
+<p>On New Year&#x27;s Day 2027, instead of asking an LLM to hallucinate new flashcards—which only creates synthetic AI slop—I pointed a plain Python script at the exact rows already powering `be850.sok.lv` and `lv.sok.lv`. The logic is simple enough to explain to a ten-year-old: take one verified word, attach its spiral tier from Ogden&#x27;s 850 list or its Latvian grammatical case, pair it with the exact video ID from our 25 playlists, and lay it out onto a clean printable card. No extra tokens spent, no second source of truth to drift out of sync.</p>
+<p>Meanwhile, the rest of the autonomous engine kept humming quietly in the background: 18 systemd timers cycling, zero dollars in server bills, and even the simulated `sok-trade` desk logging a disciplined `WAIT` decision on `$1000.00` virtual equity at <time datetime="2027-01-01T04:05Z" data-slot-id="2027-01-01T0405">1 Jan 2027, 04:05 UTC (06:05 EET)</time>. By separating public reference portals from packaged study workbooks, the web archive stays free and fast while Model 3 creates tangible study companions—with Google AdSense still paused and on hold pending review—ready for learners who want offline structure.</p>
+</section>
+<details class="card profi" id="profi-breakdown">
+<summary>Profi (tap) &mdash; FSABC Architecture, Metrics &amp; Execution</summary>
+<div class="profi-body">
+<ul><li><strong>FSA (Full Self Agent) — Zero-Token Asset Compilation:</strong> Python packagers running on `debian-stellar-vapor` query local DuckDB tables directly, rendering print-ready vocabulary decks, Latvian declension drill sheets, and playlist-linked card metadata without invoking paid LLM APIs.</li><li><strong>FSB (Full Self Business) — Model 3 Isolation &amp; Trust Zones:</strong> Study packs leverage content from `be850.sok.lv` and `lv.sok.lv` alongside `@BasicEnglish40` and `@kraser` playlists while keeping public static portals free, maintaining strict separation from privacy-aware AADS, selective Infolinks, and paused Google AdSense slots (currently on hold pending review).</li><li><strong>FSC (Full Self Control) — Single Source of Truth:</strong> All card rows inherit upstream checksums and Wikipedia/Wiktionary provenance verified before the 2026-12-13 midpoint, backed by 11-DB snapshot backups, Google Sheets registry logs, and Git mirrors so printed drills never diverge from live web pages.</li><li><strong>Channel-to-Card Synchronization:</strong> Each vocabulary card maps deterministically to verified records across the 2,876-video / 25-playlist catalog (anchored by 2026-01-14 `@BasicEnglish40` and 2026-03-16 `@kraser` long-form baselines plus August 2026 Shorts expansion), enabling frictionless audio-assisted spaced repetition.</li></ul>
+</div>
+</details>
+<section class="card">
+<h2>Next in the Spine</h2>
+<p>With printable study packs proving that static DuckDB datasets can become standalone educational products, Chapter 22 examines how Model 2 applies the same open-first philosophy to long-form publishing. We will break down why distributing the completed 24-chapter chronicle via non-exclusive Amazon KDP outperforms walled-garden lock-in while keeping `story.sok.lv` permanently open.</p>
+</section>
+<p style="margin:.9rem 0 1.35rem"><a class="btn ghost" href="https://story.sok.lv/chapters/chapter-20/">&larr; Chapter 20</a> <a class="btn" href="https://story.sok.lv/spine/">Full 24-Chapter Spine</a></p>
+<section class="card">
+<h2>Sources &amp; Verified Anchors</h2>
+<ul><li>[Minimal Budget, Ten Sites — Network Home](https://www.sok.lv/)</li><li>[Live Network Telemetry](https://www.sok.lv/live/)</li><li>[Story Chronicle Spine](https://story.sok.lv/spine/)</li><li>[Chapter 20 — Being Legible to Search Engines and LLMs Alike](https://story.sok.lv/chapters/chapter-20/)</li><li>[Basic English 850 Spiral Portal](https://be850.sok.lv/)</li><li>[Basic English 850 Wordlist Index](https://be850.sok.lv/words/)</li><li>[LV Story — Latvian A1 to B2 Portal](https://lv.sok.lv/)</li><li>[@BasicEnglish40 on YouTube](https://www.youtube.com/@BasicEnglish40)</li><li>[@kraser on YouTube](https://www.youtube.com/@kraser)</li><li>[Simple Wikipedia — Basic English](https://simple.wikipedia.org/wiki/Basic_English)</li><li>[Simple Wiktionary — Basic English Ordered Wordlist](https://simple.wiktionary.org/wiki/Wiktionary:Basic_English_ordered_wordlist)</li><li>[Latvian Wikipedia — Latviešu valoda](https://lv.wikipedia.org/wiki/Latvie%C5%A1u_valoda)</li></ul>
+</section>
+<div class="boundary-note" role="note"><strong>Trust &amp; Editorial Boundary:</strong> <strong>story.sok.lv</strong> / <strong>KraSer Lab (Jūrmala, Latvia)</strong> chronicles deterministic open-web publishing and simulated telemetry (zero financial advice; unaffiliated with SOK SIA / sokla.lv).</div>
+<aside class="card related-network" aria-label="Related across sok.lv"><h3>Related across sok.lv</h3><ul class="rel-list"><li><strong><a href="https://lv.sok.lv/chapters/chapter-17/">LV Story</a>:</strong> <a href="https://lv.sok.lv/chapters/chapter-17/">Chapter 17: East, West, and Action</a> &mdash; <span class="rel-desc">Learn Latvian east, west, please, yes, account, and act with Anna and Jānis through a winter story, grammar, and EN/RU bridges.</span></li><li><strong><a href="https://arcana.sok.lv/episodes/2027-01-01/">Arcana</a>:</strong> <a href="https://arcana.sok.lv/episodes/2027-01-01/">From Collaboration to Quiet Wisdom: The Architecture of Balance</a> <small class="rel-date">(2027-01-01)</small> &mdash; <span class="rel-desc">Step away from collaborative noise into quiet study today, laying the solid groundwork for emotional poise tomorrow.</span></li><li><strong><a href="https://eli5.sok.lv/tenth-commandment-coveting/">ELI5</a>:</strong> <a href="https://eli5.sok.lv/tenth-commandment-coveting/">Why the 10th Commandment Bans a THOUGHT, Not an Action!</a> &mdash; <span class="rel-desc">The Tenth Commandment bans a thought, not an act: why coveting — desire itself — made it into the rulebook.</span></li></ul></aside>
+<aside class="ad-slot ad-aads" aria-label="Sponsored placement">
+<div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+  <iframe data-aa="2464774" src="//acceptable.a-ads.com/2464774/?size=Adaptive"
+          style="border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto" title="Advertisement"></iframe>
+</div>
+</aside>
+<footer>&copy; 2026 story.sok.lv (KraSer Lab &middot; Latvia) &middot; <a href="https://story.sok.lv/">home</a> &middot; <a href="https://story.sok.lv/spine/">book spine</a> &middot; <a href="https://story.sok.lv/archive/">archive</a> &middot; <a href="https://www.sok.lv/">www.sok.lv</a> &middot; <a href="https://www.sok.lv/live/">live</a> &middot; <a href="https://be850.sok.lv/">be850</a> &middot; <a href="https://eli5.sok.lv/">eli5</a> &middot; <a href="https://neural.sok.lv/">neural</a> &middot; <a href="https://arcana.sok.lv/">arcana</a> &middot; <a href="https://lv.sok.lv/">lv</a> &middot; <a href="https://skychapter.sok.lv/">skychapter</a> &middot; <a href="https://vita.sok.lv/">vita</a> &middot; <a href="https://papersky.sok.lv/">papersky</a> &middot; <a href="https://story.sok.lv/rss.xml">rss</a> &middot; <a href="https://web.tribute.tg/d/IUB" target="_blank" rel="noopener noreferrer">support</a> &middot; <a href="https://www.sok.lv/privacy/">privacy</a></footer>
+</main>
+<div id="ck" hidden role="region" aria-label="Cookie notice">Anonymous traffic analytics. <button id="ck-ok" type="button">OK</button><button id="ck-no" type="button">Essential only</button></div>
+<script>
+(function(){
+  var box = document.getElementById('ck');
+  function save(v){ try{ localStorage.setItem('ck', v); }catch(e){ } box.hidden = true; }
+  var s = null; try{ s = localStorage.getItem('ck'); }catch(e){ }
+  if (s === 'ok' && window.gtag) { gtag('consent', 'update', {analytics_storage: 'granted'}); }
+  if (box) {
+    box.hidden = !!s;
+    document.getElementById('ck-ok').onclick = function(){ save('ok'); if (window.gtag) { gtag('consent', 'update', {analytics_storage: 'granted'}); } };
+    document.getElementById('ck-no').onclick = function(){ save('no'); };
+  }
+})();
+</script>
+<script type="text/javascript">
+var infolinks_pid = 3450404;
+var infolinks_wsid = 0;
+</script>
+<script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
+<script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(function(){});});}</script>
+</body>
+</html>
